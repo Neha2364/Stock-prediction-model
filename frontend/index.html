@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Stock Predictor</title>
+</head>
+
+<body>
+
+<h2>Stock Predictor</h2>
+
+<input id="stock" placeholder="Enter stock symbol (MSFT)">
+<button onclick="predict()">Predict</button>
+
+<p id="result"></p>
+
+<script>
+
+async function predict() {
+
+    let stock = document.getElementById("stock").value;
+
+    try {
+
+        let response = await fetch("http://127.0.0.1:8000/predict/" + stock);
+
+        let data = await response.json();
+
+        document.getElementById("result").innerText = data.prediction;
+
+    } catch(error) {
+
+        document.getElementById("result").innerText = "Error connecting to API";
+
+        console.log(error);
+
+    }
+
+}
+
+
+</script>
+
+</body>
+</html>
